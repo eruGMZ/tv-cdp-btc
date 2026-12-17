@@ -13,12 +13,18 @@ metadata:
 ```
 tv-cdp-btc/
 ├── SKILL.md                  ← este archivo
+├── .env.example              ← plantilla de variables (copiar a .env)
 ├── scripts/
-│   ├── monitor.py            ← monitoreo automático (Claude API + MCP)
-│   ├── launch_tv.ps1         ← lanzar TradingView con CDP
-│   └── reset_tv.ps1          ← kill + relaunch (quita popups)
+│   ├── monitor.mjs           ← monitoreo automático, Windows y Linux
+│   ├── monitor.py            ← versión anterior, solo Windows
+│   ├── windows/
+│   │   ├── launch_tv.ps1     ← lanzar TradingView con CDP
+│   │   └── reset_tv.ps1      ← kill + relaunch (quita popups)
+│   └── linux/
+│       ├── launch_tv.sh      ← lanzar TradingView con CDP
+│       └── reset_tv.sh       ← kill + relaunch (quita popups)
 ├── templates/
-│   └── pine_rsi_bb.pine      ← Pine Script backup (RSI + BB)
+│   └── pine_btc_paper_h4_trend.pine ← código del indicador (único script en TV)
 └── references/
     └── levels.md             ← niveles estructurales (actualizar cada sesión)
 ```
@@ -27,15 +33,32 @@ tv-cdp-btc/
 
 ## Inicio rápido
 
+Copiar `.env.example` a `.env` y llenar `TV_MCP_SERVER`.
+
+**Windows**
+
 ```powershell
 # 1. Lanzar TradingView
-.\scripts\launch_tv.ps1
+.\scripts\windows\launch_tv.ps1
 
 # 2. Verificar conexión MCP
 # En Claude Code: tv_health_check
 
 # 3. Monitoreo automático
-python scripts\monitor.py
+node scripts\monitor.mjs
+```
+
+**Linux**
+
+```bash
+# 1. Lanzar TradingView (debe estar cerrado)
+./scripts/linux/launch_tv.sh
+
+# 2. Verificar conexión MCP
+# En Claude Code: tv_health_check
+
+# 3. Monitoreo automático
+node scripts/monitor.mjs
 ```
 
 ---
@@ -56,6 +79,12 @@ python scripts\monitor.py
 11. data_get_study_values     → RSI/ADX/EMA/BB en 1H
 12. capture_screenshot        → leer tabla del indicador
 ```
+
+---
+
+> **Ojo:** `data_get_study_values` lee la Data Window, es decir, la vela que esté bajo el cursor.
+> Antes de un análisis manual, sacar el mouse del chart. `monitor.mjs` no tiene este problema:
+> lee la última vela directo de la serie del indicador.
 
 ---
 
@@ -80,7 +109,7 @@ La tabla visual del chart también muestra (vía `capture_screenshot`):
 - `ADX14 > 25` → valor actual
 - `ATR14 H4` → para calcular stops
 - `Distancia stop (2 ATR)` → referencia
-- `Ventana 06-10 CDMX` → DENTRO / FUERA
+- `Ventana 07-11 CDMX` → DENTRO / FUERA
 
 ---
 
@@ -95,7 +124,8 @@ La tabla visual del chart también muestra (vía `capture_screenshot`):
 | 1 | ADX 4H > 25 | `data_get_study_values` en 4H |
 | 2 | Precio > EMA200 en 4H | tabla del indicador |
 | 3 | RSI 1H entre 30–55 | `data_get_study_values` en 1H |
-| 4 | Horario CDMX 06:00–10:00 | hora del sistema |
+| 4 | Horario CDMX 07:00–11:00 | hora del sistema |
+| 5 | R:R en T1 ≥ 1 (con T1 arriba del precio) | cálculo del monitor |
 
 ### Cálculo de niveles (con ATR_4H del indicador)
 
@@ -126,13 +156,23 @@ draw_shape(shape="horizontal_line", point={"time": ts, "price": T2},
 ## Reset (popup de upgrade / app colgada)
 
 ```powershell
-.\scripts\reset_tv.ps1
+# Windows
+.\scripts\windows\reset_tv.ps1
+```
+
+```bash
+# Linux
+./scripts/linux/reset_tv.sh
 ```
 
 **Conserva:** layout, indicadores, símbolo, timeframe (guardados en nube TV)
 **Pierde:** drawings de sesión sin guardar, Pine Scripts inyectados sin `pine_save`
 
-**En monitoreo automático:** si una llamada MCP falla 2 veces seguidas → ejecutar reset automático.
+**En monitoreo automático:**
+- El layout se guarda (Ctrl+S vía CDP) cada 2 min. El layout debe tener nombre en TradingView.
+- Con señal: guardar → reset → dibujar el paper nuevo → guardar. Si falla el primer guardado, no se resetea.
+- Si una llamada MCP falla 2 veces seguidas → intentar guardar y ejecutar reset automático.
+- Nunca usar `draw_clear`: los dibujos son el historial de papers.
 
 ---
 
@@ -140,10 +180,10 @@ draw_shape(shape="horizontal_line", point={"time": ts, "price": T2},
 
 | Error | Causa | Solución |
 |-------|-------|----------|
-| `tv_health_check` falla | TV no tiene CDP activo | `.\scripts\launch_tv.ps1` |
+| `tv_health_check` falla | TV no tiene CDP activo | `scripts/windows/launch_tv.ps1` o `scripts/linux/launch_tv.sh` |
 | `pine_set_source` falla | Pine Editor cerrado | `ui_open_panel pine-editor open` primero |
 | `pine_smart_compile` severity 4 | `ta.lowest` dentro de `if barstate.islast` | Mover fuera del bloque if |
 | `chart_manage_indicator` falla | Nombre corto ("RSI") | Nombre completo ("Relative Strength Index") |
 | Indicador cifrado → blob en inputs | Protegido | Usar `capture_screenshot` para leer tabla visual |
-| Popup upgrade bloquea todo | Plan Básico | `.\scripts\reset_tv.ps1` |
-| `Invoke-CommandInDesktopPackage` falla 0x800704C7 | Bug MSIX | Usar Shell.Application COM (ver launch_tv.ps1) |
+| Popup upgrade bloquea todo | Plan Básico | `scripts/windows/reset_tv.ps1` o `scripts/linux/reset_tv.sh` |
+| `Invoke-CommandInDesktopPackage` falla 0x800704C7 | Bug MSIX | Usar Shell.Application COM (ver scripts/windows/launch_tv.ps1) |

@@ -40,4 +40,5 @@
 - [ ] ADX 4H > 25 (actual: 12.87)
 - [ ] Precio > EMA200 4H / $56,902 (actual: muy lejos)
 - [ ] RSI 1H entre 30–55 (actual: 39.71 — OK)
-- [ ] Horario CDMX 06:00–10:00
+- [ ] Horario CDMX 07:00–11:00
+- [ ] R:R en T1 ≥ 1

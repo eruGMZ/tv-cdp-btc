@@ -2,7 +2,7 @@
 """
 BTC LONG Signal Monitor
 ------------------------
-Chequea cada hora (ventana 06:00-10:00 CDMX) si el indicador
+Chequea cada hora (ventana 07:00-11:00 CDMX) si el indicador
 BTC Paper H4 Trend cumple las condiciones de entrada LONG.
 
 Arquitectura:
@@ -38,13 +38,13 @@ SCRIPT_DIR   = Path(__file__).parent
 ROOT_DIR     = SCRIPT_DIR.parent
 MCP_SERVER   = Path(r"C:\Users\manol\tradingview-mcp\build\index.js")
 CDP_URL      = "http://localhost:9222"
-TV_LAUNCH_PS = SCRIPT_DIR / "launch_tv.ps1"
-TV_RESET_PS  = SCRIPT_DIR / "reset_tv.ps1"
+TV_LAUNCH_PS = SCRIPT_DIR / "windows" / "launch_tv.ps1"
+TV_RESET_PS  = SCRIPT_DIR / "windows" / "reset_tv.ps1"
 LOG_FILE     = ROOT_DIR / "monitor.log"
 
 CDMX_TZ             = ZoneInfo("America/Mexico_City")
-TRADING_HOUR_START  = 6    # 06:00 CDMX
-TRADING_HOUR_END    = 10   # 10:00 CDMX
+TRADING_HOUR_START  = 7    # 07:00 CDMX
+TRADING_HOUR_END    = 11   # 11:00 CDMX
 CHECK_INTERVAL_SEC  = 3600 # cada hora
 
 # Condiciones de señal LONG (replicamos la lógica del indicador)

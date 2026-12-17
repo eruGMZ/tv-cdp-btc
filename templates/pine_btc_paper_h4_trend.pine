@@ -1,0 +1,48 @@
+//@version=6
+indicator("BTC Paper H4 Trend", shorttitle="BTC Paper H4", overlay=false)
+
+// Precio (temporalidad del gráfico)
+plot(ta.ema(close, 20), "EMA 20", color.red, force_overlay=true)
+plot(ta.ema(close, 50), "EMA 50", color.orange, force_overlay=true)
+plot(ta.ema(close, 100), "EMA 100", color.aqua, force_overlay=true)
+plot(ta.ema(close, 200), "EMA 200", color.blue, 2, force_overlay=true)
+basis = ta.sma(close, 20)
+dev = 2.0 * ta.stdev(close, 20)
+plot(basis + dev, "BB Superior", color.new(color.gray, 40), force_overlay=true)
+plot(basis - dev, "BB Inferior", color.new(color.gray, 40), force_overlay=true)
+
+// Panel inferior
+[diPlus, diMinus, adx] = ta.dmi(14, 14)
+atr = ta.atr(14)
+rsi = ta.rsi(close, 14)
+plot(adx, "ADX 14", color.orange, 2)
+plot(rsi, "RSI 14", color.purple)
+plot(atr, "ATR 14", display=display.data_window)
+hline(25, "ADX umbral", color.orange)
+
+// Señal H4 con la última vela H4 cerrada (sin repintado)
+h4() =>
+    [p, m, a] = ta.dmi(14, 14)
+    [close[1], ta.ema(close, 200)[1], a[1], ta.atr(14)[1], time_close[1]]
+
+[c4, e4, a4, atr4, t4] = request.security(syminfo.tickerid, "240", h4(), lookahead=barmerge.lookahead_on)
+
+trendOk = c4 > e4
+adxOk = a4 > 25
+h = hour(timenow, "America/Mexico_City")
+windowOk = h >= 7 and h < 11
+
+var table t = table.new(position.top_right, 2, 7, bgcolor=color.new(color.black, 15), border_width=1, force_overlay=true)
+
+row(int i, string k, string v, color c) =>
+    table.cell(t, 0, i, k, text_color=color.white, text_size=size.small, text_halign=text.align_left)
+    table.cell(t, 1, i, v, text_color=c, text_size=size.small, text_halign=text.align_right)
+
+if barstate.islast
+    row(0, "H4 cerrada", str.format_time(t4, "dd MMM HH:mm", "America/Mexico_City"), color.white)
+    row(1, "Cierre > EMA200", str.tostring(c4, format.mintick) + " / " + str.tostring(e4, "#.##"), trendOk ? color.lime : color.red)
+    row(2, "ADX14 > 25", str.tostring(a4, "#.##"), adxOk ? color.lime : color.red)
+    row(3, "ATR14 H4", str.tostring(atr4, "#.##"), color.white)
+    row(4, "Distancia stop (2 ATR)", str.tostring(2 * atr4, "#.##"), color.white)
+    row(5, "Ventana 07-11 CDMX", windowOk ? "DENTRO" : "FUERA", windowOk ? color.lime : color.red)
+    row(6, "Señal LONG", trendOk and adxOk and windowOk ? "REVISAR" : "NO", trendOk and adxOk and windowOk ? color.lime : color.red)

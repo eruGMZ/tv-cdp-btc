@@ -1,6 +1,6 @@
 ---
 name: tv-cdp-btc
-description: Análisis técnico de BTC en TradingView Desktop vía MCP. Solo LONG. Indicador BTC Paper H4 Trend como fuente de verdad.
+description: Análisis técnico de BTC en TradingView Desktop vía MCP. LONG y SHORT. Indicador BTC Paper H4 Trend como fuente de verdad.
 metadata:
   type: skill
   updated: 2026-12-14
@@ -12,6 +12,7 @@ metadata:
 
 ```
 tv-cdp-btc/
+├── CLAUDE.md                 ← jerarquía de lectura (se carga solo)
 ├── SKILL.md                  ← este archivo
 ├── .env.example              ← plantilla de variables (copiar a .env)
 ├── scripts/
@@ -25,9 +26,16 @@ tv-cdp-btc/
 │       └── reset_tv.sh       ← kill + relaunch (quita popups)
 ├── templates/
 │   └── pine_btc_paper_h4_trend.pine ← código del indicador (único script en TV)
-└── references/
-    └── levels.md             ← niveles estructurales (actualizar cada sesión)
+├── references/
+│   └── levels.md             ← niveles estructurales (actualizar cada sesión)
+└── knowledge/                ← base de conocimiento: método, criterios, errores,
+                                mejoras, calibración y bitácora de análisis
 ```
+
+> **Sesión nueva:** `CLAUDE.md` carga solo `knowledge/handoff.md` y `knowledge/progress.md`.
+> **Antes de cada análisis:** leer `knowledge/metodo.md`, las reglas activas de
+> `knowledge/errores.md` y `knowledge/estrategia.md`. **Después:** registrar la bitácora
+> en `knowledge/analisis/` con `knowledge/plantillas/analisis.md`. Ver `knowledge/README.md`.
 
 ---
 
@@ -113,9 +121,9 @@ La tabla visual del chart también muestra (vía `capture_screenshot`):
 
 ---
 
-## Reglas de Trading — Solo LONG
+## Reglas de Trading — LONG y SHORT
 
-**Política:** No se opera short. Sin señal → sin orden.
+**Política:** se analizan ambos lados. Sin señal válida de ninguno → sin orden. El indicador solo muestra `Señal LONG`; la señal SHORT se evalúa a mano con las condiciones de abajo.
 
 ### Condiciones (todas deben cumplirse)
 
@@ -136,6 +144,24 @@ Target 2  = entrada + (2.5 × ATR_4H)   → R:R 1:1.67
 ```
 
 Ejemplo con ATR_4H = $840: SL = entrada − $1,260 / T1 = entrada + $1,260 / T2 = entrada + $2,100
+
+### Señal SHORT — espejo de LONG (en prueba, 2026-12-21)
+
+| # | Condición | Fuente |
+|---|-----------|--------|
+| 1 | ADX 4H > 25 | `data_get_study_values` en 4H |
+| 2 | Precio < EMA200 en 4H | tabla del indicador |
+| 3 | RSI 1H entre 45–70 | `data_get_study_values` en 1H |
+| 4 | Horario CDMX 07:00–11:00 | hora del sistema |
+| 5 | R:R en T1 ≥ 1 (con T1 debajo del precio) | cálculo |
+
+```
+Stop Loss = entrada + (1.5 × ATR_4H)
+Target 1  = entrada - (1.5 × ATR_4H)   → R:R 1:1
+Target 2  = entrada - (2.5 × ATR_4H)   → R:R 1:1.67
+```
+
+Los rangos RSI 45–70 y el resto son el espejo directo de LONG, no están calibrados: pendientes de aprobación del usuario (M-011).
 
 ### Dibujar niveles en chart
 

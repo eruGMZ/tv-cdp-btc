@@ -42,3 +42,13 @@
 - [ ] RSI 1H entre 30–55 (actual: 39.71 — OK)
 - [ ] Horario CDMX 07:00–11:00
 - [ ] R:R en T1 ≥ 1
+
+## Señal SHORT — Condiciones pendientes (en prueba)
+
+- [ ] ADX 4H > 25 (actual: 12.87)
+- [ ] Precio < EMA200 4H / $56,902 (actual: sí, muy debajo)
+- [ ] RSI 1H entre 45–70 (actual: 39.71 — NO)
+- [ ] Horario CDMX 07:00–11:00
+- [ ] R:R en T1 ≥ 1
+
+> Valores del 14-dic, desfasados (M-005).

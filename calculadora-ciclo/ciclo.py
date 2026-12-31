@@ -79,9 +79,40 @@ def calcular(d):
     fee_btc = CERO if d["bnb"] else d["fee_buy"]
     fee_usdt = CERO if d["bnb"] else d["fee_sell"]
     r["sobrante_btc"] = q - fee_btc - d["btc_vendido"]
-    r["sobrante_usdt"] = (d["usdt_comprado"] - r["capital_usdt"]
-                          + fs * d["btc_vendido"] - fee_usdt - d["usdt_vendido"])
+    r["sobrante_usdt"] = (d["usdt_comprado"] - r["capital_usdt"] + fs * d["btc_vendido"] - fee_usdt - d["usdt_vendido"])
     return r
+
+
+CONCEPTOS_MXN = (
+    ("mxn_movimiento_btc", "Movimiento del precio de BTC"),
+    ("mxn_comisiones_btc", "Comisiones al comprar y vender BTC"),
+    ("mxn_comisiones_usdt", "Comisiones al comprar y vender USDT"),
+    ("mxn_comisiones_bnb", "Comisiones pagadas en BNB"),
+    ("mxn_cambio_usdt", "Cambio del precio USDT/MXN"),
+    ("mxn_usdt_sin_cambiar", "USDT sin cambiar a pesos"),
+    ("mxn_btc_sin_vender", "BTC sin vender"),
+)
+
+
+def desglose_mxn(d, r):
+    """Reparte la ganancia real por concepto, en pesos. La suma es profit.
+
+    Lo que está en USDT se convierte al precio de venta de USDT.
+    """
+    q, fb, fs, tc = d["btc_real"], d["avg_fill_buy"], d["avg_fill_sell"], d["tc_salida"]
+    usdt_bruto = d["monto_mxn"] / d["tc_entrada"]
+    comision_btc = CERO if d["bnb"] else d["fee_buy"] * fs + d["fee_sell"]
+    comision_usdt = ((usdt_bruto - d["usdt_comprado"]) * tc
+                     + d["usdt_vendido"] * tc - d["mxn_finales"])
+    return {
+        "mxn_movimiento_btc": (fs - fb) * q * tc,
+        "mxn_comisiones_btc": -comision_btc * tc,
+        "mxn_comisiones_usdt": -comision_usdt,
+        "mxn_comisiones_bnb": -d["comisiones_bnb_mxn"],
+        "mxn_cambio_usdt": usdt_bruto * (tc - d["tc_entrada"]),
+        "mxn_usdt_sin_cambiar": -r["sobrante_usdt"] * tc,
+        "mxn_btc_sin_vender": -r["sobrante_btc"] * fs * tc,
+    }
 
 
 # --- Consola ---
@@ -365,6 +396,16 @@ def mostrar(d, r, estimados):
     fila("round_trip", "RENTABILIDAD DEL CICLO", "%", 2, True)
     print("-" * 62)
 
+    print("\nDE DÓNDE SALE EL RESULTADO, SOLO EN MXN")
+    print("-" * 62)
+    montos = desglose_mxn(d, r)
+    for clave, nombre in CONCEPTOS_MXN:
+        if round(montos[clave], 2):
+            print(f"  {nombre:<40}{fmt(montos[clave], 2, True):>12} MXN")
+    print("-" * 62)
+    print(f"  {'TOTAL':<40}{fmt(r['profit'], 2, True):>12} MXN")
+    print("-" * 62)
+
     if r["sobrante_btc"] < 0 or r["sobrante_usdt"] < -D("0.01"):
         print("Aviso: hay un sobrante negativo. Usaste saldo que ya tenías antes del\n"
               "ciclo, o alguna cantidad no es correcta. Revisa los datos.")
@@ -616,6 +657,14 @@ def fila_csv(ciclo):
                 "btc_vendido": venta.get("cantidad")}
     for columna in COLUMNAS_RESULTADO:
         fila[columna] = resultado.get(columna, conocido.get(columna))
+    montos = {}
+    if resultado:
+        valores = {k: D(v) for k, v in resultado.items()}
+        # En los ciclos exactos, lo cobrado en BNB ya va aparte.
+        valores["bnb"] = ciclo.get("modo") == "estimado" and bnb
+        montos = desglose_mxn(valores, valores)
+    for columna, _ in CONCEPTOS_MXN:
+        fila[columna] = texto(round(montos[columna], 2) + CERO) if montos else None
     for columna, valor in fila.items():
         if isinstance(valor, str) and re.fullmatch(r"-?\d+\.\d{9,}", valor):
             fila[columna] = texto(round(D(valor), 8))

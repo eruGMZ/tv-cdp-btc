@@ -10,6 +10,11 @@
 4. **Relativo, no absoluto.** Volumen y tamaño de vela se juzgan contra el promedio y el ATR del momento, no contra cifras fijas (ver E-003).
 5. **La política manda.** LONG y SHORT, cada uno con sus condiciones de SKILL.md. Un setup SHORT solo existe si cumple la señal SHORT; si no, se dice "sin señal válida" (ver E-004, superado el 2026-12-21).
 
+## Papel de cada temporalidad (definido por el usuario, 2026-12-22)
+
+- **4H = referencia de liquidez:** mínimos y máximos barridos o protegidos, contexto. No define la entrada ni el stop.
+- **1H = operativa:** entrada, stop, objetivo, FVGs y FRVP pertenecen a 1H. Un setup de 1H se juzga con estructura y ATR de 1H.
+
 ## Preflight (antes de cualquier lectura)
 
 - [ ] TradingView abierto con CDP (`scripts/linux/launch_tv.sh`).
@@ -46,6 +51,8 @@
 - Niveles tomados de dibujos del chart (FVG, POC) no son lecturas exactas: marcarlos como tales.
 
 ## Lectura de niveles
+
+- **POC según la temporalidad:** el mismo FRVP puede marcar otro POC al cambiar de 1H a 4H. Anotar siempre desde qué temporalidad se leyó; no son dos perfiles.
 
 - **POC (FRVP):** imán y pivote. Cerrado por encima pasa de techo a soporte, y viceversa. Pierde peso con cada retesteo (al tercer toque, débil).
 - **FVG:** zona; se considera "rellenado" cuando el precio la cruza completa. Entrar a un FVG no es romperlo: se confirma con cierre más allá del borde opuesto.

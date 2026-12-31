@@ -4,6 +4,18 @@
 > `progress-archivo.md` para no cargar contexto de más (este archivo se importa en cada sesión).
 > Cada entrada: qué se hizo, qué se decidió, qué quedó pendiente. Breve.
 
+## 2026-12-22 — Contraste con el 21-dic y cierre del análisis
+
+- **Hecho:** análisis del 21-dic cerrado (venció al superar 45.983): b activó y tocó stop, c cumplió su primer target, a falló. Nueva bitácora `2026-12-22-1501.md`; `levels.md` actualizado.
+- **Mercado:** la vela 14:00 subió de 45.443 a 47.093 con ~3,9 × el volumen promedio. Sin señal LONG ni SHORT.
+- **Entorno:** primera lectura con la API pública de Binance; después el usuario cerró TradingView, se relanzó con CDP y se verificó: velas idénticas en 1D, 4H y 1H.
+- **Hallazgo:** el indicador salía vacío porque estaba oculto; el usuario lo activó y su tabla confirma los cálculos (ADX 4H 12,55, Señal LONG NO).
+- **Añadido:** E-012 a E-015, M-012 a M-016; comparación de la proyección del usuario en la bitácora.
+- **Canal 1H del usuario:** medido en `2026-12-22-1629.md`; el análisis de las 15:01 se cerró con b cumplido.
+- **Auditoría:** expansión de BTC frente a las notas de Anthropic (`2026-12-22-1649-auditoria.md`): catalizador plausible, causalidad no demostrada.
+- **Decidido (usuario):** 1H es la operativa y 4H solo la referencia de liquidez.
+- **Pendiente:** decidir M-016; confirmar el cierre 4H de las 18:00; redibujar el FRVP.
+
 ## 2026-12-21 — Habilitar SHORT
 
 - **Hecho:** el proyecto pasa de "solo LONG" a LONG y SHORT en `CLAUDE.md`, `SKILL.md` (sección SHORT espejo), `metodo.md`, `estrategia.md`, `prompt-analisis.md`, `README.md`.

@@ -1,7 +1,8 @@
 # Niveles Estructurales BTC — Referencia
 
 **Actualizar manualmente al inicio de cada sesión.**
-Última actualización: 2026-12-14 | Precio ref: $46,728
+Última actualización: 2026-12-22 16:29 CDMX | Precio ref: $49,016 (indicadores de las 15:01)
+Fuente: velas de Binance (BTCUSDT spot), verificadas en TradingView a las 15:04; indicadores calculados; los de 4H (ADX, ATR, EMA200) confirmados en la tabla del indicador a las 15:07.
 
 ---
 
@@ -9,46 +10,45 @@
 
 | Precio | Tipo | TF | Notas |
 |--------|------|----|-------|
-| $48,500 | Resistencia — BB superior 4H | 4H | Techo del rango actual |
-| $48,333 | Resistencia — EMA 200 1H | 1H | Dinámica, baja con el tiempo |
-| $47,746 | Resistencia — BB superior 1H | 1H | |
-| $47,538 | Resistencia — EMA 100 1H | 1H | |
-| $47,458 | Resistencia — EMA 20 4H | 4H | Primera resistencia media 4H |
-| $47,361 | Resistencia — EMA 50 1H | 1H | |
-| $47,050 | Resistencia — EMA 20 1H | 1H | Resistencia corto plazo |
-| **$46,728** | **Precio actual** | — | Ref 14-dic-2026 |
-| $46,448 | Soporte — BB inferior 4H | 4H | Piso del rango 4H — clave |
-| $46,396 | Soporte — BB inferior 1H | 1H | Soporte inmediato |
-| $45,649 | Soporte estructural | 1D | Swing low 1D sin testear |
-| $44,500 | Soporte profundo | 1D | Swing low anterior sin testear |
-| $42,000 | Zona liquidez | 1D | Soporte extremo |
+| $52,572 | Resistencia — EMA 200 4H | 4H | Filtro LONG/SHORT de SKILL.md |
+| $48,674 | Resistencia — EMA 20 1D | 1D | |
+| $47,723 | Resistencia — EMA 100 4H | 4H | |
+| $49,572 | Resistencia — techo del canal ascendente a las 16:00 | 1H | Sube ~26.5/h; máximo 22-dic 49,588 |
+| $47,442–47,478 | Máximos 18–20 dic, superados el 22-dic | 1H | Soporte si hay cierre 1H por encima; primera zona de throwback |
+| **$49,016** | **Precio actual** | — | Ref 22-dic-2026 16:29 |
+| $46,283–46,577 | Soporte — zona POC 1H | 1H | 46,430 ± 0.3 ATR; FRVP del 21-dic, por redibujar |
+| $45,983–46,085 | Soporte — antiguos máximos menores | 4H | Perderlo = falsa ruptura |
+| $45,564–46,300 | FVG alcista | 15m | Formado el 22-dic 14:15 |
+| $45,272 | Soporte — base del canal ascendente a las 16:00 | 1H | Sube ~17.9/h |
+| $45,127 | Soporte — POC del FRVP 1H visto en 4H | 1H | Mismo FRVP que el POC 46,430; pivote del lateral 21–22 dic |
+| $44,640 / $44,468 | Soporte — mínimos 22 y 21 dic | 4H | |
+| $43,818 | Soporte — mínimo 18-dic 06:00 | 4H | Posible liquidez protegida (tesis del usuario, M-015) |
+| $42,507 | Soporte — mínimo 15/16 dic | 1D | |
 
 ---
 
-## Indicadores de referencia (14-dic-2026)
+## Indicadores de referencia (velas cerradas, 22-dic-2026 15:01)
 
-| TF | RSI | ADX | ATR | EMA20 | BB Inf |
+| TF | RSI | ADX | ATR | EMA20 | EMA200 |
 |----|-----|-----|-----|-------|--------|
-| 1D | 30.77 | 48.52 | $3,175 | $52,012 | $39,686 |
-| 4H | 41.75 | 12.87 | $840 | $47,458 | $46,448 |
-| 1H | 39.71 | 21.56 | $381 | $47,050 | $46,396 |
+| 1D | 33.79 | 44.36 | $2,841 | $48,674 | $69,006 |
+| 4H | 47.32 | 12.55 | $888 | $45,663 | $52,572 |
+| 1H | 69.75 | 17.04 | $490 | $45,478 | $46,037 |
 
 ---
 
-## Señal LONG — Condiciones pendientes
+## Señal LONG — Condiciones
 
-- [ ] ADX 4H > 25 (actual: 12.87)
-- [ ] Precio > EMA200 4H / $56,902 (actual: muy lejos)
-- [ ] RSI 1H entre 30–55 (actual: 39.71 — OK)
-- [ ] Horario CDMX 07:00–11:00
-- [ ] R:R en T1 ≥ 1
+- [ ] ADX 4H > 25 (actual: 12.55)
+- [ ] Precio > EMA200 4H / $52,572 (actual: debajo)
+- [ ] RSI 1H entre 30–55 (actual: 69.75)
+- [ ] Horario CDMX 07:00–11:00 (15:01)
+- [ ] R:R en T1 ≥ 1 (no evaluado: sin señal)
 
-## Señal SHORT — Condiciones pendientes (en prueba)
+## Señal SHORT — Condiciones (en prueba)
 
-- [ ] ADX 4H > 25 (actual: 12.87)
-- [ ] Precio < EMA200 4H / $56,902 (actual: sí, muy debajo)
-- [ ] RSI 1H entre 45–70 (actual: 39.71 — NO)
-- [ ] Horario CDMX 07:00–11:00
-- [ ] R:R en T1 ≥ 1
-
-> Valores del 14-dic, desfasados (M-005).
+- [ ] ADX 4H > 25 (actual: 12.55)
+- [x] Precio < EMA200 4H / $52,572
+- [x] RSI 1H entre 45–70 (actual: 69.75, en el límite)
+- [ ] Horario CDMX 07:00–11:00 (15:01)
+- [ ] R:R en T1 ≥ 1 (no evaluado: sin señal)
